@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Shield - Phishing Detection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 22px;
+            text-align: center;
+            background: #17243a;
+            border-bottom: 1px solid #34445d;      header h1 {
+            color: #55d6be;
+            margin: 0;
+        }
+
+        header p {
+            color: #b8c5d8;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 30px;
+            background: #1b2940;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .container h2 {
+            color: #55d6be;
+        }
+
+        .upload-box {
+            border: 2px dashed #55d6be;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        input[type="file"] {
+            margin: 15px;
+            max-width: 100%;
+        }
+
+        button {
+            background: #55d6be;
+            color: #101827;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #36bba5;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #263b50;
+            overflow-wrap: anywhere;
+        }
+
+        .result h3 {
+            color: #55d6be;
+        }
+
+        .warnings {
+            margin-top: 20px;
+            padding: 18px;
+            background: #263b50;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .warnings h3 {
+            color: #ffd27a;
+        }
+
+        .warnings li {
+            margin: 10px 0;
+        }
+
+        .safe-message {
+            color: #55d6be;
+        }
+
+        .error {
+            color: #ff8585;
+            margin-top: 20px;
+        }
+
+        .warning {
+            color: #ffd27a;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            color: #aab7c9;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>QR SHIELD</h1>
+    <p>AI-Based QR Code Phishing Detection System</p>
+</header>
+
+<div class="container">
+
+    <h2>Scan Your QR Code</h2>
+
+    <p>Upload a QR code image to analyze its URL.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="upload-box">
+            <p>Select your QR code image</p>
+
+            <input
+                type="file"
+                name="qr_image"
+                accept="image/png,image/jpeg,image/jpg"
+                required
+            >
+        </div>
+
+        <button type="submit">Analyze QR Code</button>
+
+    </form>
+
+    {% if url %}
+    <div class="result">
+
+        <h3>QR Code Detected!</h3>
+
+        <p><strong>Extracted URL:</strong></p>
+        <p>{{ url }}</p>
+
+        <h3>AI Detection Result</h3>
+        <h2>{{ result }}</h2>
+
+    </div>
+
+    <div class="warnings">
+
+        <h3>URL Warning Indicators</h3>
+
+        {% if warnings %}
+            <ul>
+                {% for item in warnings %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="safe-message">
+                No warning indicators were detected by these basic checks.
+            </p>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <p class="warning">
+        Note: AI predictions and URL indicators are experimental.
+        They cannot guarantee that a website is safe or unsafe.
+        Never open an unverified URL.
+    </p>
+
+</div>
+
+<footer>
+    QR Shield | AI + Cybersecurity Mini Project
+</footer>
+
+</body>
+</html>
